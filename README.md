@@ -42,6 +42,7 @@ TERRA is an editorial architectural web experience for a conceptual single-story
 - **Frontend Core**: React 19, TypeScript 5.9, Vite 7, and plain CSS with custom properties (`src/style.css`, `src/content/v2Content.ts`).
 - **Motion & Scroll**: GSAP 3 (`ScrollTrigger` inside scoped `gsap.matchMedia()`), desktop-only `lenis@1.3.28` (`src/lib/smoothScroll.ts`, gated to `(hover: hover) and (pointer: fine) and (min-width: 64rem) and (prefers-reduced-motion: no-preference)`), and frame-rate-independent local `requestAnimationFrame` damping (`tau = 65–115 ms`) for Design Anatomy.
 - **Canvas Sequence Engine (`src/anatomy/`)**: Zero runtime WebGL in the production bundle. `framePlayer.ts` renders transparent WebP frames onto a 2D `<canvas>` using `createImageBitmap` composited over `#EBE7DC` with a `7.5%` perimeter feather.
+- **Legacy V1 code still in the repo:** `package.json` still lists `three`, `@react-three/fiber`, and `@react-three/drei`, and the V1 sources `src/SceneViewport.tsx`, `src/VillaBlockout.tsx`, `src/TropicalLandscape.tsx`, `src/VillaMaterials.ts`, and `src/cinematicCamera.ts` remain as preserved code. None of it is imported by the active entry (`src/main.tsx` → `src/App.tsx`), so none of it reaches the production bundle. Removing it is separate cleanup, not part of this release.
 - **Zero External Font Requests**: Self-hosted Latin WOFF2 files in `public/fonts/`.
 
 ---
@@ -64,9 +65,7 @@ The Design Anatomy assembly is pre-rendered from bespoke original Blender geomet
 - **Decoupled Fetch & Decode Queues**: Coarse-to-fine idle prefetching (strides `8 → 4 → 2 → 1`) populates a bounded compressed `Blob` LRU (`9 MiB` desktop / `4 MiB` mobile) across `4` desktop / `2` mobile HTTP lanes, while `ImageBitmap` decoding (`2` lanes) stays focused on active targets.
 - **Strict Bounded GPU/RGBA Memory**: Pre-decode eviction with explicit `bitmap.close()` caps live decoded frames at `8` desktop (`48.83 MiB` peak RGBA) and `10` mobile (`19.14 MiB` peak RGBA).
 - **Versioned Immutable Caching**: `vercel.json` serves `/anatomy-sequence/v2-004b/*` with `Cache-Control: public, max-age=31536000, immutable`, while keeping `/images/*` (`max-age=3600, stale-while-revalidate=86400`) and `/fonts/*` (`max-age=86400, stale-while-revalidate=604800`) safely revalidatable.
-- **Measured Results** *(lab & live HTTPS telemetry, not real-user field CrUX data)*:
-  - **Public Production Cold Load** (`https://terra-project-six.vercel.app/`, headless Edge CDP, `1440 × 900`, clean cache): `LCP 1,676 ms`, `CLS 0.0018`, `0` console/page errors, `0` failed requests, `1` Hero AVIF request (`hero-v3c-1920w.avif`), `0` initial Anatomy requests.
-  - **Controlled Throttled Scrub** (`15 Mbps / 65 ms` Edge CDP, `1440 × 900`): Cold `p95HoldMs 83.6 ms` / warm `38.9 ms`; live production warm repeat served `44` of `76` fetched frames directly from browser disk cache (`+77.6%` canvas draw density over cold).
+- **Measured Results** *(lab probes, not real-user field CrUX data)*: V3 release verification used headless Edge CDP at `1440 × 900` — a clean-cache cold load of the public production URL and a `15 Mbps / 65 ms` throttled scrub. The exact figures from those probes were not recorded with a measurement date in this repository, so this README does not quote them as standing results. Recorded local-build measurements from the V3 checkpoints are in [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ---
 
