@@ -617,6 +617,7 @@ export function DesignAnatomySection() {
                 key={activeLayer.id}
                 id={`anatomy-panel-${activeLayer.id}`}
                 role="tabpanel"
+                tabIndex={-1}
                 aria-labelledby={`anatomy-tab-${activeLayer.id}`}
                 className="anatomy-detail-panel"
               >

@@ -1567,6 +1567,112 @@ section[id] {
   }
 }
 
+/* No-JS Fallback */
+.noscript-fallback {
+  min-height: 100vh;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+.noscript-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.noscript-wordmark {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.noscript-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.noscript-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-muted);
+}
+
+.noscript-nav a:hover,
+.noscript-nav a:focus-visible {
+  color: var(--color-charcoal);
+}
+
+.noscript-main {
+  width: min(var(--container-max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.noscript-headline {
+  margin: 0 0 0.875rem;
+  font-size: clamp(2.375rem, 6vw, 5.25rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.038em;
+  color: var(--color-charcoal);
+}
+
+.noscript-supporting {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-size: clamp(1.225rem, 1.75vw, 1.575rem);
+  line-height: 1.26;
+  color: var(--color-ink-muted);
+}
+
+.noscript-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 2.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  border-bottom: 1px solid var(--color-rule-strong);
+}
+
+.noscript-figure {
+  margin: 0;
+}
+
+.noscript-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.noscript-figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-muted);
+}
+
+.noscript-note {
+  max-width: 46rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {

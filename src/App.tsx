@@ -71,22 +71,47 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    const onScroll = () => {
+    let frameId = 0
+    let latestScrolled: boolean | null = null
+    let latestHeaderOnDark: boolean | null = null
+
+    const measure = () => {
+      frameId = 0
       const y = window.scrollY
-      setScrolled(y > 24)
+      const nextScrolled = y > 24
       const closingEl = closingRef.current
+      let nextHeaderOnDark = latestHeaderOnDark ?? false
       if (closingEl) {
         const headerHeight = document.querySelector<HTMLElement>('.site-header')?.offsetHeight ?? 64
         const rect = closingEl.getBoundingClientRect()
-        setHeaderOnDark(rect.top <= headerHeight + 16)
+        nextHeaderOnDark = rect.top <= headerHeight + 16
+      }
+
+      if (latestScrolled === null || nextScrolled !== latestScrolled) {
+        latestScrolled = nextScrolled
+        setScrolled(nextScrolled)
+      }
+      if (latestHeaderOnDark === null || nextHeaderOnDark !== latestHeaderOnDark) {
+        latestHeaderOnDark = nextHeaderOnDark
+        setHeaderOnDark(nextHeaderOnDark)
       }
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
+
+    const scheduleMeasure = () => {
+      if (frameId !== 0) return
+      frameId = window.requestAnimationFrame(measure)
+    }
+
+    measure()
+    window.addEventListener('scroll', scheduleMeasure, { passive: true })
+    window.addEventListener('resize', scheduleMeasure, { passive: true })
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('scroll', scheduleMeasure)
+      window.removeEventListener('resize', scheduleMeasure)
+      if (frameId !== 0) {
+        window.cancelAnimationFrame(frameId)
+        frameId = 0
+      }
     }
   }, [])
 
