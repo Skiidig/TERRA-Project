@@ -101,17 +101,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background-color: rgba(184, 157, 130, 0.28);
-  color: var(--color-charcoal);
-}
-
-.section-charcoal ::selection,
-.site-footer ::selection {
-  background-color: rgba(184, 157, 130, 0.34);
-  color: var(--color-on-dark);
-}
-
 h1,
 h2,
 h3,
